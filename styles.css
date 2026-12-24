@@ -2165,7 +2165,8 @@ img.lazy-loaded { opacity: 1; }
 
 /* надпись CRIPTONIST */
 .brand-link:not(#_):not(#_) {
-    font-size: min(66px, 10.5vw);
+    font-size: min(33px, 5.25vw);
+    opacity: 0.5;
     line-height: 1.2;
     white-space: nowrap;
 }
@@ -2190,4 +2191,45 @@ img.lazy-loaded { opacity: 1; }
 .calc-operations .select-field { width: var(--btn-width); }
 @media (max-width: 768px) {
     .calc-operations .select-field { align-self: center; }
+}
+
+/* значок метлы: белый, одноцветный */
+.history-clear:not(#_):not(#_) { display: flex; align-items: center; justify-content: center; color: #fff; }
+.broom-icon { width: 22px; height: 22px; }
+.broom-handle { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.broom-head { fill: currentColor; }
+
+@media (min-width: 769px) {
+    /* Division: поля той же длины, что и в калькуляторе */
+    #division .form-row:not(#_):not(#_) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 180px;
+        gap: 12px;
+        align-items: start;
+    }
+    #division .form-col:not(#_):not(#_) { grid-column: 1; min-width: 0; }
+    #division .form-col:last-child:not(#_):not(#_) { grid-column: 2; grid-row: 1; }
+    #divideBtn.btn:not(#_):not(#_) { margin: 0; }
+
+    /* Bitcoin и Search Plus: поле занимает всё место, остальное в том же ряду */
+    #bitcoin .form-row:not(#_),
+    #search-plus .form-row:not(#_) { flex-wrap: nowrap; }
+    #bitcoin .form-col:not(#_):not(#_),
+    #search-plus .form-col:not(#_):not(#_) { flex: 0 0 auto; min-width: 0; max-width: none; }
+    #bitcoin .form-col:first-child:not(#_):not(#_),
+    #search-plus .form-col:first-child:not(#_):not(#_) { flex: 1 1 0; }
+
+    /* Mod и конвертер: кнопки сходятся к центру */
+    #mod .form-col-wide:first-child > div:last-child,
+    #converter .form-col-wide:first-child > div:last-child { align-items: flex-end; }
+    #mod .form-col-wide:last-child > div:last-child,
+    #converter .form-col-wide:last-child > div:last-child { align-items: flex-start; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    #division .form-row:not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) 160px; }
+}
+
+@media (max-width: 768px) {
+    .btn.btn:not(#_):not(#_) { display: flex; }
 }
