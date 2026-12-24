@@ -73,20 +73,24 @@ function renderHistory() {
     });  
 }  
   
-function toggleHistory() {  
-    const content = document.getElementById('historyContent');  
-    const arrow = document.getElementById('historyArrow');  
-  
-    if (!content) return;  
-  
-    const opened = content.style.display !== 'none';  
-  
-    content.style.display = opened ? 'none' : 'block';  
-  
-    if (arrow) {  
-        arrow.textContent = opened ? '▼' : '▲';  
-    }  
-}  
+function toggleHistory() {
+    const content = document.getElementById('historyContent');
+    const arrow = document.getElementById('historyArrow');
+
+    if (!content) return;
+
+    const opened = getComputedStyle(content).display !== 'none';
+
+    content.style.display = opened ? 'none' : 'block';
+
+    if (arrow) {
+        arrow.textContent = opened ? '▼' : '▲';
+    }
+
+    if (!opened) {
+        renderHistory();
+    }
+} 
   
 function clearHistory() {  
     if (!confirm('Clear log?')) return;  
