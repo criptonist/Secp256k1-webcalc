@@ -1555,3 +1555,295 @@ img.lazy-loaded { opacity: 1; }
     font-size: 12px;
     pointer-events: none;
 }
+
+/* ==========================================================================
+   СТИЛИ, ПЕРЕНЕСЁННЫЕ ИЗ calc.html
+   :not(#_) повышает приоритет, чтобы правила перебивали остальные так же,
+   как раньше это делали атрибуты style="".
+   ========================================================================== */
+
+.flex-center-gap:not(#_):not(#_) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-link:not(#_):not(#_) {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.logo-img:not(#_):not(#_) {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+}
+
+.brand-link:not(#_):not(#_) {
+    font-size: 22px;
+    text-decoration: none;
+    font-weight: 300;
+    margin-left: 107px;
+    color: #888;
+}
+
+.status-wrapper:not(#_):not(#_) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.server-status-box:not(#_):not(#_) {
+    flex: 0 0 auto;
+    margin-right: 20px;
+    position: relative;
+}
+
+.status-inner:not(#_):not(#_) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.title-dim-border:not(#_):not(#_) {
+    border-bottom: 1px solid #303030;
+}
+
+.input-wrap:not(#_):not(#_) {
+    position: relative;
+}
+
+.input-counted:not(#_):not(#_) {
+    padding-right: 40px;
+}
+
+.char-counter:not(#_):not(#_) {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ddb;
+    font-size: 12px;
+    pointer-events: none;
+    background: transparent;
+    padding: 0 4px;
+    border: none;
+    outline: none;
+}
+
+.notes-col:not(#_):not(#_) {
+    flex: 1;
+}
+
+.calc-notes-field:not(#_):not(#_) {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    resize: none;
+    min-height: 60px;
+    overflow-y: hidden;
+    outline: none;
+    color: #bbb;
+    background-color: #333;
+    box-sizing: border-box;
+}
+
+.title-row:not(#_):not(#_) {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.title-inline:not(#_):not(#_) {
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #555;
+}
+
+.title-note:not(#_):not(#_) {
+    font-size: 13px;
+    color: #775;
+    font-style: italic;
+    margin-left: 21px;
+}
+
+.row-bottom:not(#_):not(#_) {
+    align-items: flex-end;
+}
+
+.col-input:not(#_):not(#_) {
+    flex: 1.5;
+    min-width: 300px;
+    position: relative;
+}
+
+.col-action:not(#_):not(#_) {
+    flex: 0.6;
+    min-width: 195px;
+}
+
+.btn-divide:not(#_):not(#_) {
+    width: 100%;
+    height: 38px;
+    color: white;
+}
+
+.title-row-spaced:not(#_):not(#_) {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 15px;
+}
+
+.title-with-icon:not(#_):not(#_) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btc-logo:not(#_):not(#_) {
+    width: 20px;
+    height: 20px;
+}
+
+.row-bottom-spaced:not(#_):not(#_) {
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+.col-key:not(#_):not(#_) {
+    flex: 2.4;
+    min-width: 300px;
+    position: relative;
+}
+
+.char-counter-large:not(#_):not(#_) {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ddb;
+    font-size: 14px;
+    pointer-events: none;
+    background: transparent;
+    padding: 0 4px;
+    border: none;
+    outline: none;
+}
+
+.col-random:not(#_):not(#_) {
+    flex: 1;
+    max-width: 100px;
+}
+
+.btn-random:not(#_):not(#_) {
+    width: 100%;
+    height: 40px;
+}
+
+.btn-generate:not(#_):not(#_) {
+    width: 100%;
+    height: 40px;
+}
+
+.row-top:not(#_):not(#_) {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.col-curve:not(#_):not(#_) {
+    flex: 2;
+    min-width: 250px;
+    position: relative;
+}
+
+.input-counted-tall:not(#_):not(#_) {
+    height: 38px;
+    padding-right: 40px;
+}
+
+.char-counter-light:not(#_):not(#_) {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #eee;
+    font-size: 12px;
+    pointer-events: none;
+    background: transparent;
+    padding: 0 4px;
+    outline: none;
+}
+
+.col-curve-action:not(#_):not(#_) {
+    flex: 0.6;
+    min-width: 150px;
+    padding-top: 0;
+}
+
+.btn-curve:not(#_):not(#_) {
+    width: 100%;
+    height: 38px;
+    margin-top: 0;
+    align-self: flex-start;
+}
+
+.col-bits:not(#_):not(#_) {
+    flex: 0.6;
+    min-width: 120px;
+}
+
+.bits-select:not(#_):not(#_) {
+    font-size: 14px;
+    padding: 10px;
+}
+
+.col-range:not(#_):not(#_) {
+    flex: 0.6;
+    min-width: 150px;
+}
+
+.btn-range:not(#_):not(#_) {
+    width: 100%;
+    height: 40px;
+}
+
+.block-last:not(#_):not(#_) {
+    margin-bottom: 6px;
+}
+
+.curve-equation:not(#_):not(#_) {
+    color: #ccc;
+}
+
+.char-counter-light.typed:not(#_):not(#_) {
+    color: #ddb;
+}
+
+#__app_status {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: #4CAF50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    z-index: 9999;
+}
+
+#__init_error {
+    padding: 20px;
+    margin: 20px;
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+    border-radius: 4px;
+    color: #c62828;
+}
