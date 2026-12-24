@@ -13,7 +13,7 @@ function showNotification(message, isError = false) {
     if (!notification) return;
     
     notification.textContent = message;
-    notification.style.background = isError ? '#cc0000' : '#000';
+    notification.classList.toggle('error', isError);
     
     notification.classList.add('show');
     

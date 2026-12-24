@@ -99,7 +99,7 @@ function calc2() {
 
              addHistory(
                 'Calculation (HEX)',
-                `${inputA.value} ${op} ${inputB.value} = ${hexResult}`
+                `${stripZeros(inputA.value)} ${op} ${stripZeros(inputB.value)} = ${hexResult}`
             );
         } catch (historyError) {
             console.error('History error:', historyError);
@@ -151,7 +151,7 @@ function divide() {
 
                     addHistory(
                         'Divide (HEX)',
-                        `${document.getElementById('divA').value} / ${document.getElementById('divB').value}
+                        `${stripZeros(document.getElementById('divA').value)} / ${stripZeros(document.getElementById('divB').value)}
      quotient: ${toHex(quotient)}
     remainder: ${toHex(remainder)}`
                     );
@@ -177,7 +177,7 @@ function modN() {
         try {
             addHistory(
                 'Mod n',
-                `${input} mod n = ${toHex(result)}`
+                `${stripZeros(input)} mod n = ${toHex(result)}`
             );
         } catch (historyError) {
             console.error('History error:', historyError);
@@ -201,7 +201,7 @@ function modP() {
          try {
             addHistory(
                 'Mod p',
-                `${input} mod p = ${toHex(result)}`
+                `${stripZeros(input)} mod p = ${toHex(result)}`
             );
         } catch (historyError) {
             console.error('History error:', historyError);
@@ -216,10 +216,6 @@ function hexToDec() {
     try {
         const hex = document.getElementById('hexInput').value.trim();
         if (!hex) {
-            addHistory(
-        'HEX → DEC',
-        `${hex} = ${decimal}`
-    );
             showResult('hexToDecRes', 'Enter HEX number', true);
             return;
         }
@@ -234,10 +230,6 @@ function decToHex() {
     try {
         const dec = document.getElementById('decInput').value.trim();
         if (!dec) {
-            addHistory(
-        'HEX → DEC',
-        `${hex} = ${decimal}`
-    );
             showResult('decToHexRes', 'Enter DEC number', true);
             return;
         }

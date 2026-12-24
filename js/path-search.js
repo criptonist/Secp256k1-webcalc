@@ -15,7 +15,6 @@ function setupPathSearch() {
     const pathCounter = document.getElementById('pathKeyCounter');
     if (pathKeyInput && pathCounter) {
         pathCounter.textContent = pathKeyInput.value.length;
-        pathCounter.style.color = '#999';
     }
 
     generatePathRandomKey();
@@ -47,13 +46,12 @@ function generatePathRandomKey() {
         keyBigInt = BigInt('0x' + newRandomKey);
     }
 
-    const hexKey = keyBigInt.toString(16).padStart(64, '0');
+    const hexKey = keyBigInt.toString(16);
     pathPrivateKey.value = hexKey;
 
     const counter = document.getElementById('pathKeyCounter');
     if (counter) {
         counter.textContent = hexKey.length;
-        counter.style.color = '#999';
     }
 
     pathPrivateKey.dispatchEvent(new Event('input'));
@@ -130,13 +128,13 @@ function showPathResults(result, algorithm) {
     const visibleLastRows = 1;
     const showAll = showAllPathSteps;
 
-    const inputKey = escapeHtml(result.input_key);
+    const inputKey = escapeHtml(stripZeros(result.input_key));
 
     let html = `
-        <div class="path-summary-block" style="margin-bottom: 16px; padding: 12px; background: #222; border-radius: 4px; font-size: 14px; line-height: 1.6; color: #aaa;">
+        <div class="path-summary-block path-summary">
             <div class="summary-row">
                 <strong>Input Key:</strong>
-                <span style="word-break: break-all;">${inputKey}</span>
+                <span class="path-break">${inputKey}</span>
             </div>
             <div class="summary-row">
                 <strong>Algorithm:</strong>
@@ -153,34 +151,32 @@ function showPathResults(result, algorithm) {
         </div>
 
         <div class="result-section">
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(238, 238, 238, 0.5);">
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 15px;">
-                    <h4 style="margin: 0; font-size: 1.1em; color: #eee; font-weight: 600;">
+            <div class="path-head">
+                <div class="path-head-left">
+                    <h4 class="path-title">
                         ${algorithm === 'even' ? 'Correct path' : 'Random path'}
                     </h4>
                     ${result.path.length > visibleFirstRows + visibleLastRows ? `
-                        <button onclick="toggleAllPathSteps()" id="showAllPathBtn"
-                                type="button"
-                                style="padding: 6px 12px; background: #555; border: 1px solid #555; cursor: pointer;
-                                       font-weight: 600; font-size: 0.85em; border-radius: 4px; color: #00bb00;">
+                        <button class="path-toggle" onclick="toggleAllPathSteps()" id="showAllPathBtn"
+                                type="button">
                             ${showAll ? 'View Less' : 'View all'}
                         </button>
                     ` : ''}
                 </div>
 
-                <span style="background: #333; color: white; padding: 4px 12px; font-size: 0.9em; border-radius: 4px;">
+                <span class="path-badge">
                     ${escapeHtml(result.total_steps)} steps
                 </span>
             </div>
 
             ${!showAll && result.path.length > visibleFirstRows + visibleLastRows ? `
-                <div style="font-size: 0.85em; color: #775; margin-bottom: 10px; font-style: italic;">
+                <div class="path-hint">
                     Showing first ${visibleFirstRows} steps and last step. Click "View all" for full list.
                 </div>
             ` : ''}
 
-            <div class="path-search-results" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-                <table class="path-table" style="min-width: 480px;">
+            <div class="path-search-results path-scroll">
+                <table class="path-table path-min-width">
                     <thead>
                         <tr>
                             <th class="path-step-col">Step</th>
@@ -219,9 +215,9 @@ function showPathResults(result, algorithm) {
         const isSeparator = step.step === '...';
 
         html += `
-            <tr${isSeparator ? ' style="background-color: #222; font-style: italic; color: #666;"' : ''}>
+            <tr${isSeparator ? ' class="path-row-separator"' : ''}>
                 <td>${escapeHtml(step.step)}</td>
-                <td class="path-key-hex" style="word-break: break-all; white-space: normal;">${escapeHtml(step.key_hex)}</td>
+                <td class="path-key-hex path-key-cell">${escapeHtml(stripZeros(step.key_hex))}</td>
                 <td>${step.is_even ? 'Yes' : 'No'}</td>
                 <td>${escapeHtml(step.choice)}</td>
             </tr>
@@ -301,17 +297,11 @@ function analyzeHeatmapData(path) {
 function createSimpleHeatmap(heatmapData, algorithm) {
     const { groups, totalSteps, maxCount } = heatmapData;
 
-    const GREEN_GRADIENT = [
-        '#E6F7E6', '#D4F0D4', '#C2EAC2', '#B0E3B0',
-        '#9EDD9E', '#8CD68C', '#7AD07A', '#68C968',
-        '#56C356', '#44BC44', '#32B632', '#009900'
-    ];
-
     let html = `
         <div class="heatmap-container">
             <div class="heatmap-title">Distribution by HEX Digit</div>
 
-            <div class="heatmap-rectangle" id="heatmapRectangle-${escapeHtml(algorithm)}" style="display: flex; flex-wrap: wrap;">
+            <div class="heatmap-rectangle heat-wrap" id="heatmapRectangle-${escapeHtml(algorithm)}">
     `;
 
     for (let i = 0; i < 16; i++) {
@@ -320,23 +310,14 @@ function createSimpleHeatmap(heatmapData, algorithm) {
         const stepCount = group ? group.steps.length : 0;
         const percentage = totalSteps > 0 ? ((stepCount / totalSteps) * 100).toFixed(1) : '0';
 
-        let blockColor = '#2a2a2a';
+        let heatClass = 'heat-level-none';
         if (stepCount > 0 && maxCount > 0) {
             const intensity = stepCount / maxCount;
-            const colorIndex = Math.min(GREEN_GRADIENT.length - 1,
-                Math.floor(intensity * (GREEN_GRADIENT.length - 1)));
-            blockColor = GREEN_GRADIENT[colorIndex];
+            heatClass = 'heat-level-' + Math.min(11, Math.floor(intensity * 11));
         }
 
-        // 4 columns on narrow (mobile) screens, 8 on wider screens, handled
-        // via CSS class + data attribute rather than a fixed inline width so
-        // the layout can respond to viewport size. Falls back to 8 columns
-        // worth of inline width for browsers without the stylesheet rule.
-        const squareSize = 100 / 8;
-
         html += `
-            <div class="heatmap-block"
-                 style="width: ${squareSize}%; min-width: 60px; background-color: ${blockColor};"
+            <div class="heatmap-block heat-size ${heatClass}"
                  data-hex="${hex}"
                  data-count="${stepCount}"
                  data-percentage="${percentage}"
@@ -344,24 +325,23 @@ function createSimpleHeatmap(heatmapData, algorithm) {
                  role="button"
                  aria-label="HEX ${hex}: ${stepCount} steps, ${percentage}%">
 
-                <div style="width: 100%; height: 25%; display: flex; align-items: center; justify-content: center;">
-                    <div style="color: #000; font-weight: bold; font-size: 14px; font-family: 'Consolas', monospace;">
+                <div class="heat-top">
+                    <div class="heat-digit">
                         ${hex}
                     </div>
                 </div>
 
-                <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
-                    <div style="font-size: 12px; font-weight: bold; color: ${stepCount > 0 ? '#000' : '#888'}">
+                <div class="heat-middle">
+                    <div class="heat-percent ${stepCount > 0 ? 'filled' : ''}">
                         ${stepCount > 0 ? percentage + '%' : ''}
                     </div>
                 </div>
 
-                <div style="width: 100%; height: 20%; background: ${stepCount > 0 ? '#ccc' : '#222'}; color: #222;
-                     display: flex; align-items: center; justify-content: center; flex-direction: row; gap: 3px;">
+                <div class="heat-footer ${stepCount > 0 ? 'filled' : ''}">
                     ${stepCount > 0 ? `
-                        <div style="font-size: 10px; font-weight: bold;">${stepCount}</div>
+                        <div class="heat-count">${stepCount}</div>
                     ` : `
-                        <div style="font-size: 9px; opacity: 0.7;">0</div>
+                        <div class="heat-zero">0</div>
                     `}
                 </div>
             </div>

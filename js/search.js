@@ -91,25 +91,25 @@ function showSearchPlusResults(data) {
     const contentDiv = document.getElementById('searchContent');
     if (!contentDiv) return;
 
-    const inputKey = escapeHtml(data.input);
+    const inputKey = escapeHtml(stripZeros(data.input));
     const bits = escapeHtml(data.bits);
     const totalCount = escapeHtml(data.total_count);
     const pubX = escapeHtml(data.original_pubkey?.x || '');
     const pubY = escapeHtml(data.original_pubkey?.y || '');
 
     let html = `
-        <div class="search-summary-block" style="margin-bottom: 16px; padding: 14px; background: #222; border-radius: 4px; font-size: 14px; line-height: 1.6;">
+        <div class="search-summary-block search-summary">
             <div class="summary-row">
-                <strong style="color: #aaa;">Input Private Key:</strong>
-                <span style="color: #aaa; word-break: break-all;">${inputKey}</span>
+                <strong class="summary-label">Input Private Key:</strong>
+                <span class="summary-value">${inputKey}</span>
             </div>
             <div class="summary-row">
-                <strong style="color: #aaa;">Bits:</strong>
-                <span style="color: #aaa;">${bits} (${totalCount} points)</span>
+                <strong class="summary-label">Bits:</strong>
+                <span class="summary-muted">${bits} (${totalCount} points)</span>
             </div>
             <div class="summary-row">
-                <strong style="color: #aaa;">Original Public Key:</strong>
-                <span style="color: #aaa; word-break: break-all;">X: ${pubX} Y: ${pubY}</span>
+                <strong class="summary-label">Original Public Key:</strong>
+                <span class="summary-value">X: ${pubX} Y: ${pubY}</span>
             </div>
         </div>
 
@@ -122,20 +122,20 @@ function showSearchPlusResults(data) {
     data.points.forEach((point, index) => {
         const x = escapeHtml(point.x);
         const y = escapeHtml(point.y);
-        const privateKey = escapeHtml(point.private_key);
+        const privateKey = escapeHtml(stripZeros(point.private_key));
 
         html += `
             <div class="search-point-block">
                 <div class="point-header">
-                    <span style="flex: 1; color: #ddd; font-size: 14px; font-family: 'Consolas', monospace; word-break: break-all;">
-                        X: <span style="font-weight: 400;">${x}</span><br>
-                        Y: <span style="font-weight: 400;">${y}</span>
+                    <span class="point-coords">
+                        X: <span class="coord-value">${x}</span><br>
+                        Y: <span class="coord-value">${y}</span>
                     </span>
                 </div>
-                <div class="private-key-line" style="margin-top: 10px;">
-                    <span class="private-label" style="font-size: 14px; color: #eee;">Private Key:</span>
-                    <span class="private-key-value" style="flex: 1; word-break: break-all; font-family: 'Consolas', monospace; font-size: 14px; color: #00bb00; font-weight: 600;">${privateKey}</span>
-                    <button class="copy-btn" style="margin-left: 8px; font-size: 10px; flex-shrink: 0;"
+                <div class="private-key-line key-line-spaced">
+                    <span class="private-label key-label">Private Key:</span>
+                    <span class="private-key-value key-value">${privateKey}</span>
+                    <button class="copy-btn key-copy"
                             type="button" data-private-key="${privateKey}">Copy</button>
                 </div>
             </div>
@@ -151,10 +151,10 @@ function showSearchPlusResults(data) {
     if (typeof addHistory === 'function') {
         try {
             const privateKeys = data.points
-                .map(point => point.private_key)
+                .map(point => stripZeros(point.private_key))
                 .join('\n');
 
-            const details = `Input Private Key: ${data.input}
+            const details = `Input Private Key: ${stripZeros(data.input)}
     Bits: ${data.bits}
     Total Points: ${data.total_count}
     Private Key:
