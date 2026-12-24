@@ -59,3 +59,6 @@ function generateRandomKey() {
     let hexKey = randomBigInt.toString(16);
     return hexKey.padStart(64, '0');
 }
+function stripZeros(value) {
+    return String(value).replace(/^0+(?=.)/, '') || '0';
+}
