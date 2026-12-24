@@ -1342,7 +1342,7 @@ img.lazy-loaded { opacity: 1; }
     padding: 12px;
     color: #ddd;
     background: #292929;
-    border: 1px solid #444;
+    border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 14px;
@@ -1539,7 +1539,7 @@ img.lazy-loaded { opacity: 1; }
 .hex-quick-buttons button {
     flex: 1;
     height: 32px;
-    background: #222;
+    background: #292929;
     color: #ddb;
     border: none;
     border-radius: 4px;
