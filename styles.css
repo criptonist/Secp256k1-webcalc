@@ -1609,10 +1609,6 @@ img.lazy-loaded { opacity: 1; }
     width: 100%;
 }
 
-.title-dim-border:not(#_):not(#_) {
-    border-bottom: 1px solid #303030;
-}
-
 .input-wrap:not(#_):not(#_) {
     position: relative;
 }
@@ -1664,7 +1660,7 @@ img.lazy-loaded { opacity: 1; }
 .title-inline:not(#_):not(#_) {
     margin: 0;
     padding-bottom: 8px;
-    border-bottom: 1px solid #555;
+    border-bottom: none;
 }
 
 .title-note:not(#_):not(#_) {
@@ -1846,4 +1842,352 @@ img.lazy-loaded { opacity: 1; }
     border: 1px solid #ef9a9a;
     border-radius: 4px;
     color: #c62828;
+}
+
+/* ==========================================================================
+   СТИЛИ, ПЕРЕНЕСЁННЫЕ ИЗ js/
+   ========================================================================== */
+
+.search-summary:not(#_):not(#_) {
+    margin-bottom: 16px;
+    padding: 14px;
+    background: #222;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.summary-label:not(#_):not(#_) {
+    color: #aaa;
+}
+
+.summary-value:not(#_):not(#_) {
+    color: #aaa;
+    word-break: break-all;
+}
+
+.summary-muted:not(#_):not(#_) {
+    color: #aaa;
+}
+
+.point-coords:not(#_):not(#_) {
+    flex: 1;
+    color: #ddd;
+    font-size: 14px;
+    font-family: 'Consolas', monospace;
+    word-break: break-all;
+}
+
+.coord-value:not(#_):not(#_) {
+    font-weight: 400;
+}
+
+.key-line-spaced:not(#_):not(#_) {
+    margin-top: 10px;
+}
+
+.key-label:not(#_):not(#_) {
+    font-size: 14px;
+    color: #eee;
+}
+
+.key-value:not(#_):not(#_) {
+    flex: 1;
+    word-break: break-all;
+    font-family: 'Consolas', monospace;
+    font-size: 14px;
+    color: #00bb00;
+    font-weight: 600;
+}
+
+.key-copy:not(#_):not(#_) {
+    margin-left: 8px;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+.path-row-separator:not(#_):not(#_) {
+    background-color: #222;
+    font-style: italic;
+    color: #666;
+}
+
+.heat-level-0:not(#_):not(#_) {
+    background-color: #E6F7E6;
+}
+
+.heat-level-1:not(#_):not(#_) {
+    background-color: #D4F0D4;
+}
+
+.heat-level-2:not(#_):not(#_) {
+    background-color: #C2EAC2;
+}
+
+.heat-level-3:not(#_):not(#_) {
+    background-color: #B0E3B0;
+}
+
+.heat-level-4:not(#_):not(#_) {
+    background-color: #9EDD9E;
+}
+
+.heat-level-5:not(#_):not(#_) {
+    background-color: #8CD68C;
+}
+
+.heat-level-6:not(#_):not(#_) {
+    background-color: #7AD07A;
+}
+
+.heat-level-7:not(#_):not(#_) {
+    background-color: #68C968;
+}
+
+.heat-level-8:not(#_):not(#_) {
+    background-color: #56C356;
+}
+
+.heat-level-9:not(#_):not(#_) {
+    background-color: #44BC44;
+}
+
+.heat-level-10:not(#_):not(#_) {
+    background-color: #32B632;
+}
+
+.heat-level-11:not(#_):not(#_) {
+    background-color: #009900;
+}
+
+.heat-level-none:not(#_):not(#_) {
+    background-color: #2a2a2a;
+}
+
+.heat-size:not(#_):not(#_) {
+    width: 12.5%;
+    min-width: 60px;
+}
+
+.heat-percent:not(#_):not(#_) {
+    font-size: 12px;
+    font-weight: bold;
+    color: #888;
+}
+
+.heat-percent.filled:not(#_):not(#_) {
+    color: #000;
+}
+
+.heat-footer:not(#_):not(#_) {
+    width: 100%;
+    height: 20%;
+    background: #222;
+    color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 3px;
+}
+
+.heat-footer.filled:not(#_):not(#_) {
+    background: #ccc;
+}
+
+#pathKeyCounter {
+    color: #999;
+}
+
+.path-summary:not(#_):not(#_) {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #222;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #aaa;
+}
+
+.path-break:not(#_):not(#_) {
+    word-break: break-all;
+}
+
+.path-head:not(#_):not(#_) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(238, 238, 238, 0.5);
+}
+
+.path-head-left:not(#_):not(#_) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.path-title:not(#_):not(#_) {
+    margin: 0;
+    font-size: 1.1em;
+    color: #eee;
+    font-weight: 600;
+}
+
+.path-toggle:not(#_):not(#_) {
+    padding: 6px 12px;
+    background: #555;
+    border: 1px solid #555;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85em;
+    border-radius: 4px;
+    color: #00bb00;
+}
+
+.path-badge:not(#_):not(#_) {
+    background: #333;
+    color: white;
+    padding: 4px 12px;
+    font-size: 0.9em;
+    border-radius: 4px;
+}
+
+.path-hint:not(#_):not(#_) {
+    font-size: 0.85em;
+    color: #775;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.path-scroll:not(#_):not(#_) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.path-min-width:not(#_):not(#_) {
+    min-width: 480px;
+}
+
+.path-key-cell:not(#_):not(#_) {
+    word-break: break-all;
+    white-space: normal;
+}
+
+.heat-wrap:not(#_):not(#_) {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.heat-top:not(#_):not(#_) {
+    width: 100%;
+    height: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heat-digit:not(#_):not(#_) {
+    color: #000;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: 'Consolas', monospace;
+}
+
+.heat-middle:not(#_):not(#_) {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heat-count:not(#_):not(#_) {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.heat-zero:not(#_):not(#_) {
+    font-size: 9px;
+    opacity: 0.7;
+}
+
+.copy-notification.error:not(#_):not(#_) {
+    background: #cc0000;
+}
+
+/* ==========================================================================
+   РАЗМЕРЫ КНОПОК, ЗАГОЛОВКИ РАЗДЕЛОВ, ШАПКА
+   ========================================================================== */
+
+:root {
+    --btn-width: 164px;   /* размер кнопки Divide on curve */
+    --btn-height: 38px;
+}
+
+.btn.btn:not(#_):not(#_),
+.history-toggle:not(#_):not(#_) {
+    flex: 0 0 auto;
+    width: var(--btn-width);
+    min-width: var(--btn-width);
+    max-width: var(--btn-width);
+    height: var(--btn-height);
+    min-height: var(--btn-height);
+}
+
+.history-clear:not(#_):not(#_) {
+    width: var(--btn-height);
+    height: var(--btn-height);
+    min-height: var(--btn-height);
+    padding: 0;
+    font-size: 18px;
+}
+
+.history-header:not(#_):not(#_) { justify-content: flex-start; flex-wrap: nowrap; }
+
+.col-random:not(#_):not(#_) { max-width: none; min-width: var(--btn-width); }
+
+.hex-quick-buttons { width: 50%; }
+
+/* одинаковая полоска на всю ширину блока под названием раздела */
+.calc-block h3,
+.title-row:not(#_):not(#_),
+.title-row-spaced:not(#_):not(#_) {
+    width: 100%;
+    border-bottom: 1px solid #555;
+}
+
+.title-row:not(#_):not(#_),
+.title-row-spaced:not(#_):not(#_) { margin-bottom: 15px; }
+
+/* надпись CRIPTONIST */
+.brand-link:not(#_):not(#_) {
+    font-size: min(66px, 10.5vw);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.sticky-header-container:not(#_):not(#_),
+.header:not(#_):not(#_) { height: auto; }
+
+.header .header-container:not(#_):not(#_) { padding-top: 28px; padding-bottom: 8px; }
+
+@media (max-width: 768px) {
+    .btn.btn:not(#_):not(#_) { align-self: center; margin-left: auto; margin-right: auto; }
+}
+
+/* на узком телефоне половина ширины слишком мала для нажатия пальцем */
+@media (max-width: 480px) {
+    .hex-quick-buttons { width: 100%; }
+}
+
+.title-inline:not(#_):not(#_) { width: auto; }
+.title-row:not(#_):not(#_),
+.title-row-spaced:not(#_):not(#_) { flex-wrap: wrap; }
+.calc-operations .select-field { width: var(--btn-width); }
+@media (max-width: 768px) {
+    .calc-operations .select-field { align-self: center; }
 }
