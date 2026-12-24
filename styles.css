@@ -102,7 +102,7 @@ body {
     display: flex;
     align-items: center;
     width: 100%;
-    justify-content: space-between;
+    justify-content: center;
     box-sizing: border-box;
 }
 
@@ -1570,7 +1570,7 @@ img.lazy-loaded { opacity: 1; }
 
 .logo-link:not(#_):not(#_) {
     text-decoration: none;
-    display: flex;
+    display: none;
     align-items: center;
 }
 
@@ -1584,7 +1584,7 @@ img.lazy-loaded { opacity: 1; }
     font-size: 22px;
     text-decoration: none;
     font-weight: 300;
-    margin-left: 107px;
+    margin-left: 0;
     color: #888;
 }
 
