@@ -1360,8 +1360,8 @@ img.lazy-loaded { opacity: 1; }
     min-height: 42px;
     padding: 10px 14px;
     color: #bbb;
-    background: #333;
-    border: 1px solid #444;
+    background: #2c2c2c;
+    border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 13px;

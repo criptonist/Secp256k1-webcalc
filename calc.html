@@ -72,14 +72,29 @@
 
         <div class="calc-block history-block" id="operationHistory">
             <div class="history-header">
+
                 <button class="history-toggle" onclick="toggleHistory()">
                     <span>Operation log</span>
                     <span id="historyArrow">▼</span>
                 </button>
+
                 <button class="history-clear" onclick="clearHistory()">
-                    clear
+                    <svg class="broom-icon" viewBox="0 0 512 512"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+                        <g fill="currentColor">
+                            <path d="M64 337 L61 353 L86 385 L131 425 L182 458 L231 481 L278 497 L335 509 L369 511 L375 508 L389 491 L422 436 L453 369 L470 320 L432 309 L402 387 L380 430 L354 471 L296 460 L322 423 L339 388 L285 429 L267 438 L243 443 L197 420 L214 401 L230 374 L208 391 L170 404 L124 366 L201 345 L239 327 L273 303 L297 278 L313 253 L280 233 L250 270 L231 285 L203 301 L140 322 L76 329 Z"/>
+                            <path d="M100 177 L83 183 L66 199 L59 217 L59 235 L65 251 L80 267 L100 275 L115 275 L136 267 L149 254 L157 233 L157 219 L149 198 L136 185 L116 177 Z"/>
+                            <path d="M295 202 L295 205 L477 286 L483 286 L487 271 L487 254 L483 239 L469 218 L447 204 L360 168 L336 169 L317 177 L308 184 Z"/>
+                            <path d="M113 98 L100 108 L98 122 L106 134 L123 137 L135 128 L137 112 L129 101 Z"/>
+                            <path d="M21 79 L4 91 L0 101 L0 115 L6 127 L22 137 L36 137 L48 131 L56 121 L58 100 L46 83 L31 78 Z"/>
+                            <path d="M489 1 L478 1 L471 6 L394 151 L454 179 L511 23 L508 12 L500 5 Z"/>
+                        </g>
+                    </svg>
                 </button>
+
             </div>
+
             <div id="historyContent">
             </div>
         </div>
