@@ -195,7 +195,7 @@ body {
 
 #server-status {
     background: #1a1a1a;
-    width: 480px;
+    width: 280px;
     max-width: 100%;
     margin: 0 0 16px 0;
     display: flex;
@@ -204,6 +204,8 @@ body {
     padding: 12px 16px;
     position: relative;
     min-height: 30px;
+    box-shadow: none !important;
+    filter: none !important;
 }
 
 .status-left {
@@ -244,6 +246,7 @@ body {
     margin-bottom: 16px;
     position: relative;
     contain: layout style paint;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .calc-block h3 {
@@ -307,7 +310,7 @@ body {
     -webkit-backdrop-filter: none !important;
 }
 
-.input-field::placeholder { color: #999; opacity: 1; }
+.input-field::placeholder { color: #555; opacity: 1; }
 
 .input-field:focus,
 #modNInput:focus, #modPInput:focus, #hexInput:focus, #decInput:focus,
@@ -378,7 +381,7 @@ body {
     white-space: nowrap;
 }
 
-.btn:hover:not(:disabled) { background: #665; color: #eee; }
+.btn:hover:not(:disabled) { background: #444; color: #eee; }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -436,7 +439,7 @@ body {
     color: #222;
 }
 
-#btcBtn:hover:not(:disabled) { background: #665; color: #eee; }
+#btcBtn:hover:not(:disabled) { background: #444; color: #eee; }
 #btcBtn:disabled { background: #f0f0f0; color: #999; opacity: 0.7; }
 
 #searchBtn {
@@ -899,13 +902,13 @@ body {
 }
 
 .secp256k1-label {
-    font-weight: 600;
+    font-weight: 400;
     min-width: 200px;
-    color: #aaa;
+    color: #999;
     flex-shrink: 0;
 }
 
-.secp256k1-value { flex: 1; min-width: 0; color: #997; word-break: break-all; }
+.secp256k1-value { flex: 1; min-width: 0; color: #999; word-break: break-all; }
 
 /* ==========================================================================
    PATH SEARCH
@@ -2170,7 +2173,7 @@ img.lazy-loaded { opacity: 1; }
 
 /* надпись CRIPTONIST */
 .brand-link:not(#_):not(#_) {
-    font-size: min(33px, 5.25vw);
+    font-size: min(40px, 5.25vw);
     opacity: 0.5;
     line-height: 1.2;
     white-space: nowrap;

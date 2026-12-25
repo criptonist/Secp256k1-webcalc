@@ -76,14 +76,16 @@
                     <span>Operation log</span>
                     <span id="historyArrow">▼</span>
                 </button>
-                <button class="history-clear" onclick="clearHistory()" title="Clear log" aria-label="Clear log"><svg class="broom-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="broom-handle" d="M20 3 12 11"/><path class="broom-head" d="M9 9l6 6-4 7-2-3-1 2-2-3-2 1-2-4z"/></svg></button>
+                <button class="history-clear" onclick="clearHistory()">
+                    clear
+                </button>
             </div>
             <div id="historyContent">
             </div>
         </div>
 
         <div class="calc-block" id="calculator">
-            <h3>Calculation (HEX)</h3>
+            <h3 class="title-dim-border">Calculation (HEX)</h3>
             <div class="calculator-layout">
                 <div class="calc-inputs">
                     <div class="vertical-inputs">
@@ -471,10 +473,9 @@
                     <span class="secp256k1-label">Cofactor:</span>
                     <span class="secp256k1-value">1</span>
                 </div>
-                <div class="equation-line">
-                    <div class="curve-equation">
-                        Equation of the curve: y² ≡ x³ + ax + b
-                    </div>
+                <div class="secp256k1-item">
+                    <span class="secp256k1-label">Equation of the curve:</span>
+                    <span class="secp256k1-value">y² ≡ x³ + ax + b</span>
                 </div>
             </div>
         </div>
