@@ -224,91 +224,137 @@
             </div>
         </div>
 
-        <div class="calc-block" id="mod">
-            <h3>Carrying out a number mod n and p</h3>
-            <div class="calc-form">
-                <div class="form-row">
-                    <div class="form-col-wide">
-                        <div class="input-wrap">
-                            <input type="text" id="modNInput" class="input-field input-counted" placeholder="HEX for mod n" maxlength="99999"
-                                   oninput="
-                                       const counter = this.nextElementSibling;
-                                       const length = this.value.length;
-                                       counter.textContent = length + '';">
-                            <div class="char-counter">
-                                0
-                            </div>
-                        </div>
-                        <div class="result-box" id="modNRes"></div>
-                        <div class="mod-buttons-container">
-                            <button class="btn" id="modNBtn" onclick="modN()">Mod n</button>
-                        </div>
+        <div class="mod-split" id="mod">
+
+            <!-- Левый блок Mod n -->
+            <div class="calc-block" id="mod-n">
+
+                <h3>Carrying out a number mod n</h3>
+
+                <div class="calc-form">
+
+                    <div class="input-wrap">
+                        <input type="text"
+                               id="modNInput"
+                               class="input-field input-counted"
+                               placeholder="HEX for mod n"
+                               maxlength="99999"
+                               oninput="
+                                   const counter = this.nextElementSibling;
+                                   const length = this.value.length;
+                                   counter.textContent = length + '';">
+
+                        <div class="char-counter">0</div>
                     </div>
 
-                    <div class="form-col-wide">
-                        <div class="input-wrap">
-                            <input type="text" id="modPInput" class="input-field input-counted" placeholder="HEX for mod p" maxlength="130"
-                                   oninput="
-                                       const counter = this.nextElementSibling;
-                                       const length = this.value.length;
-                                       counter.textContent = length + '';">
-                            <div class="char-counter">
-                                0
-                            </div>
-                        </div>
-                        <div class="result-box" id="modPRes"></div>
-                        <div class="mod-buttons-container">
-                            <button class="btn" id="modPBtn" onclick="modP()">Mod p</button>
-                        </div>
+                    <div class="result-box" id="modNRes"></div>
+
+                    <div class="mod-buttons-container">
+                        <button class="btn"
+                                id="modNBtn"
+                                onclick="modN()">Mod n</button>
                     </div>
+
+                </div>
+            </div>
+
+            <!-- Правый блок Mod p -->
+            <div class="calc-block" id="mod-p">
+
+                <h3>Carrying out a number mod p</h3>
+
+                <div class="calc-form">
+
+                    <div class="input-wrap">
+                        <input type="text"
+                               id="modPInput"
+                               class="input-field input-counted"
+                               placeholder="HEX for mod p"
+                               maxlength="130"
+                               oninput="
+                                   const counter = this.nextElementSibling;
+                                   const length = this.value.length;
+                                   counter.textContent = length + '';">
+
+                        <div class="char-counter">0</div>
+                    </div>
+
+                    <div class="result-box" id="modPRes"></div>
+
+                    <div class="mod-buttons-container">
+                        <button class="btn"
+                                id="modPBtn"
+                                onclick="modP()">Mod p</button>
+                    </div>
+
                 </div>
             </div>
         </div>
+        
+        <div class="mod-split" id="converter">
 
-        <div class="calc-block" id="converter">
-            <div class="title-row-spaced">
-                <h3 class="title-inline">HEX | DEC Converter</h3>
-                <div class="title-note">
-                    (512 simbols max.)
-                </div>
-            </div>
-            <div class="calc-form">
-                <div class="form-row">
+            <!-- Левый блок: HEX → DEC -->
+            <div class="calc-block" id="converter-hex">
+                <div class="title-row-spaced">
+                    <h3 class="title-inline">HEX → DEC Converter</h3>
+                    <div class="title-note">(512 simbols max.)</div>
+        </div>
+
+                <div class="calc-form">
                     <div class="form-col-wide">
                         <div class="input-wrap">
-                            <input type="text" id="hexInput" class="input-field input-counted" placeholder="HEX number" maxlength="515"
+                            <input type="text" id="hexInput"
+                                   class="input-field input-counted"
+                                   placeholder="HEX number"
+                                   maxlength="515"
                                    oninput="
                                        const counter = this.nextElementSibling;
                                        const length = this.value.length;
                                        counter.textContent = length + '';">
-                            <div class="char-counter">
-                                0
-                            </div>
+                            <div class="char-counter">0</div>
                         </div>
+
                         <div class="result-box" id="hexToDecRes"></div>
-                        <div class="converter-buttons-container">
-                            <button class="btn" id="hexToDecBtn" onclick="hexToDec()">HEX → DEC</button>
-                        </div>
-                    </div>
 
-                    <div class="form-col-wide">
-                        <div class="input-wrap">
-                            <input type="text" id="decInput" class="input-field input-counted" placeholder="DEC number" maxlength="620"
-                                   oninput="
-                                       const counter = this.nextElementSibling;
-                                       const length = this.value.length;
-                                       counter.textContent = length + '';">
-                            <div class="char-counter">
-                                0
-                            </div>
-                        </div>
-                        <div class="result-box" id="decToHexRes"></div>
                         <div class="converter-buttons-container">
-                            <button class="btn" id="decToHexBtn" onclick="decToHex()">DEC → HEX</button>
+                            <button class="btn" id="hexToDecBtn"
+                                    onclick="hexToDec()">HEX → DEC</button>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Правый блок: DEC → HEX -->
+            <div class="calc-block" id="converter-dec">
+                <div class="title-row-spaced">
+                    <h3 class="title-inline">DEC → HEX Converter</h3>
+                    <div class="title-note">(512 simbols max.)</div>
+                </div>
+
+                <div class="calc-form">
+                    <div class="form-col-wide">
+                        <div class="input-wrap">
+                            <input type="text" id="decInput"
+                                   class="input-field input-counted"
+                                   placeholder="DEC number"
+                                   maxlength="620"
+                                   oninput="
+                                       const counter = this.nextElementSibling;
+                                       const length = this.value.length;
+                                       counter.textContent = length + '';">
+                            <div class="char-counter">0</div>
+                        </div>
+
+                        <div class="result-box" id="decToHexRes"></div>
+
+                        <div class="converter-buttons-container">
+                            <button class="btn" id="decToHexBtn"
+                                    onclick="decToHex()">DEC → HEX</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <div class="calc-block bitcoin-generator" id="bitcoin">
@@ -505,7 +551,7 @@
     </div>
 
     <div class="footer">
-            <p>HEX Calculator & Bitcoin Address Generator | Uses Python server for secure calculations | Version 2.8</p>
+            <p>HEX Calculator & Bitcoin Address Generator | Uses Python server for secure calculations | Version 2.7</p>
             <p>
                 Curve Hacking Progress on
                 <a href="https://criptonist.com" class="footer-link" target="_blank" rel="noopener noreferrer">criptonist.com</a> |

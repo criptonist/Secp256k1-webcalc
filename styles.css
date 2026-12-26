@@ -1323,7 +1323,7 @@ img.lazy-loaded { opacity: 1; }
 
 .history-block {
     width: 100%;
-    min-width: 0;
+    min-width: 10;
 }
 
 .history-header {
@@ -2462,4 +2462,53 @@ box-shadow: none;
     #calculator #calcRes:empty::before {
         left: calc(50% - 43px);
     }
+}
+
+/* Два самостоятельных блока: Mod и Converter */
+.mod-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: stretch;
+}
+
+.mod-split > .calc-block {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* Кнопки Mod сдвинуты к центру */
+@media (min-width: 769px) {
+    #mod-n .mod-buttons-container {
+        align-items: flex-end;
+    }
+
+    #mod-p .mod-buttons-container {
+        align-items: flex-start;
+    }
+
+    /* Кнопки конвертера тоже сдвинуты к центру */
+    #converter-hex .converter-buttons-container {
+        align-items: flex-end !important;
+    }
+
+    #converter-dec .converter-buttons-container {
+        align-items: flex-start !important;
+    }
+}
+
+/* На мобильных блоки друг под другом */
+@media (max-width: 768px) {
+    .mod-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
+/* Результаты Bitcoin Address Generator без внутренней прокрутки */
+#bitcoinResult {
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
 }
