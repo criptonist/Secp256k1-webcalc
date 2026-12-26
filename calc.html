@@ -153,16 +153,24 @@
                     <div class="result-box" id="calcRes"></div>
                 </div>
                     
-                <div class="calc-operations">
-                    <select id="calcOp" class="select-field">
-                        <option value="+">Add (+)</option>
-                        <option value="-">Sub (−)</option>
-                        <option value="*">Mul (×)</option>
-                        <option value="/">Div (÷)</option>
-                        <option value="%">Mod (%)</option>
-                        <option value="^">Exp (^)</option>
-                    </select>
-                    <button class="btn" onclick="calc2()">Calculate</button>
+                <div class="calc-keypad" role="group" aria-label="Математические операции">
+                    <input type="hidden" id="calcOp" value="+">
+
+                    <button type="button" value="+" aria-label="Сложение"
+                            aria-pressed="true" onclick="selectCalcOperation(this)">+</button>
+                    <button type="button" value="-" aria-label="Вычитание"
+                            aria-pressed="false" onclick="selectCalcOperation(this)">−</button>
+                    <button type="button" value="*" aria-label="Умножение"
+                            aria-pressed="false" onclick="selectCalcOperation(this)">×</button>
+                    <button type="button" value="/" aria-label="Деление"
+                            aria-pressed="false" onclick="selectCalcOperation(this)">÷</button>
+                    <button type="button" value="%" aria-label="Остаток от деления"
+                            aria-pressed="false" onclick="selectCalcOperation(this)">%</button>
+                    <button type="button" value="^" aria-label="Возведение в степень"
+                            aria-pressed="false" onclick="selectCalcOperation(this)">^</button>
+
+                    <button type="button" class="calc-equals" aria-label="Вычислить"
+                            onclick="calc2()">=</button>
                 </div>
 
                 <div class="calc-notes-row">
@@ -512,6 +520,16 @@
 <div class="heatmap-tooltip" id="heatmapTooltip"></div>
 
 <script>
+
+function selectCalcOperation(button) {
+    document.getElementById('calcOp').value = button.value;
+
+    button.parentElement
+        .querySelectorAll('button[aria-pressed]')
+        .forEach(btn => {
+            btn.setAttribute('aria-pressed', String(btn === button));
+        });
+}
 
 // журнал операций при загрузке свёрнут (history.js переключает это состояние)
 document.getElementById('historyContent').style.display = 'none';
