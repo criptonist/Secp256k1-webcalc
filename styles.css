@@ -1105,7 +1105,7 @@ body {
 }
 
 .footer a { color: #ddd; text-decoration: none; transition: color 0.1s ease; }
-.footer a:hover { color: #cf0000; }
+.footer a:hover { color: #00dd00; }
 
 .footer-link { color: #4ea6ff; text-decoration: none; font-weight: 500; }
 .footer-link:hover { color: #80c1ff; }
