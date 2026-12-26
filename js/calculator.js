@@ -86,7 +86,7 @@ function calc2() {
                 return;
         }
 
-        const hexResult = toHex(result);
+        const hexResult = toHex(result).replace(/^(-?)(0x)?0+(?=[0-9a-f])/i, '$1$2');
 
         // Показываем результат вычисления.
         showResult('calcRes', `Result:  ${hexResult}`, false);
